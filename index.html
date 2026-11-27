@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Короткий URL и длинный заголовок — проверка подсказки адресной строки при повторном посещении страницы из истории браузера с заголовком, который занимает всё свободное место рядом с коротким адресом</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 42rem; margin: clamp(2rem, 8vw, 5rem) auto; padding: 0 1.25rem; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.75rem); line-height: 1.12; }
+    nav { margin-block-start: 2rem; }
+    nav ul { padding-inline-start: 1.25rem; }
+    nav li + li { margin-block-start: .35rem; }
+    code { overflow-wrap: anywhere; }
+    a { text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Короткий URL и длинный заголовок</h1>
+    <p>После открытия этой страницы откройте новую вкладку и введите
+      <code>bekkii48.github.io/qa-suggest</code> в адресную строку. Найдите подсказку для этой страницы.</p>
+    <p>URL виден целиком, а заголовок занимает всё оставшееся место.</p>
+    <nav aria-label="Другие тестовые страницы">
+      <ul>
+        <li><a href="ll-long-title-and-long-address-example-page-for-checking-how-the-browser-arranges-two-long-text-values-in-the-address-bar-suggestion-when-both-need-truncation.html">Длинный URL и длинный заголовок</a></li>
+        <li><a href="ls-short-title-and-long-address-example-page-for-checking-how-the-browser-caps-the-width-of-a-long-address-when-the-page-title-uses-very-little-space.html">Длинный URL и короткий заголовок</a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
