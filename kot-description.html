@@ -2,7 +2,28 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Кот — Длинное серое описание</title>
+  <style>
+    :root { color-scheme: light dark; font: 1rem/1.6 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 40rem; margin: clamp(2rem, 8vw, 5rem) auto; padding: 0 1.25rem 3rem; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; }
+    ol { padding-inline-start: 1.5rem; }
+    li + li { margin-block-start: .5rem; }
+    a { text-underline-offset: .2em; }
+  </style>
 </head>
-<body></body>
+<body>
+  <main>
+    <h1>Кот — Длинное серое описание</h1>
+    <p><a href="kot-description-extension.zip" download>Скачать тестовое расширение</a></p>
+    <ol>
+      <li>Распакуйте ZIP.</li>
+      <li>На <code>browser://extensions</code> включите «Режим разработчика». Нажмите «Загрузить распакованное расширение» и выберите папку с <code>manifest.json</code>.</li>
+      <li>В адресной строке наберите <kbd>qakot</kbd>, нажмите <kbd>Tab</kbd> и введите <kbd>совпадение</kbd> без Enter.</li>
+    </ol>
+    <p>Появятся короткая подсказка с серым пояснением и длинная строка с синим URL и жирным совпадением для проверки обрезки.</p>
+  </main>
+</body>
 </html>
