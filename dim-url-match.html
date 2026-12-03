@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Длинное серое описание https://example.com/with-a-long-path совпадение и серый текст после него</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f4f6fb;
+      --surface: #fff;
+      --text: #192238;
+      --dim: #58647c;
+      --link: #2351c2;
+      --border: #d7deeb;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #141925;
+      --surface: #1e2534;
+      --text: #f2f4fb;
+      --dim: #aab4ca;
+      --link: #91b4ff;
+      --border: #3a465e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--background); }
+    main { max-width: 46rem; margin: clamp(2rem, 8vw, 5rem) auto; padding: 0 1.25rem 3rem; }
+    header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; }
+    p { margin: .75rem 0 0; }
+    section { margin-top: 1.5rem; }
+    .sample { padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); }
+    .sample + .sample { margin-top: .75rem; }
+    h2 { margin: 0; font-size: .9rem; font-weight: 650; color: var(--dim); }
+    .example { color: var(--dim); overflow-wrap: anywhere; }
+    .url, a { color: var(--link); }
+    .match { color: var(--text); }
+    select { font: inherit; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .5rem; }
+    label { color: var(--dim); font-size: .9rem; margin-inline-end: .3rem; }
+    a { text-underline-offset: .2em; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Многоточия в подсказке</h1>
+      <div>
+        <label for="theme">Тема</label>
+        <select id="theme">
+          <option value="light">Светлая</option>
+          <option value="dark">Тёмная</option>
+        </select>
+      </div>
+    </header>
+    <p>Эталон основного сценария обрезки обычной Flutter-подсказки.</p>
+
+    <section aria-label="Эталонные строки">
+      <div class="sample">
+        <h2>Полное описание</h2>
+        <p class="example">Длинное серое описание, которое обрезается в середине <span class="url">https://example.com/with-a-long-path</span> <strong class="match">совпадение</strong> и серый текст после него, который тоже обрезается</p>
+      </div>
+      <div class="sample">
+        <h2>Ожидаемый вид после сужения</h2>
+        <p class="example">Длин… <strong class="match">совпадение</strong> …</p>
+        <p>Синий URL скрыт. Оба многоточия серые, «совпадение» остаётся жирным.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="widget-test">
+      <h2 id="widget-test">Проверка Flutter-виджета</h2>
+      <p>HTML показывает эталон. Размеченные фрагменты для подсказки подаёт тестовая фикстура.</p>
+      <p>В checkout Браузера поместите файл в каталог <code>packages/smartbox/test</code> и запустите его штатным тестраннером пакета <code>smartbox</code>.</p>
+      <p><a href="preserved_match_case_test.dart" download>Скачать Flutter-фикстуру</a></p>
+    </section>
+  </main>
+  <script>
+    const theme = document.querySelector('#theme');
+    theme.value = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    function applyTheme() {
+      document.documentElement.dataset.theme = theme.value;
+    }
+    theme.addEventListener('change', applyTheme);
+    applyTheme();
+  </script>
+</body>
+</html>
